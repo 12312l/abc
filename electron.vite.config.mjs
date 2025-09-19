@@ -15,6 +15,20 @@ export default defineConfig({
         '@renderer': resolve('src/renderer/src')
       }
     },
-    plugins: [vue(), ]
+    plugins: [vue(),],
+      server: {
+    proxy: {
+      '/api': {
+        target: 'https://api.openweathermap.org/data/2.5',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, '')
+      },
+          '/icons': {
+      target: 'https://openweathermap.org/img/wn',
+      changeOrigin: true,
+      rewrite: (path) => path.replace(/^\/icons/, '')
+    }
+    }
+  }
   }
 })
