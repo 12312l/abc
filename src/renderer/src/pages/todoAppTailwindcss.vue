@@ -24,15 +24,15 @@ const clearAll = () => {
 </script>
 
 <template>
-  <div class="flex items-center justify-center min-h-screen  p-px">
+  <div class="flex items-center justify-center min-h-screen p-4 bg-blue-50 ">
     <Card class="w-full max-w-md bg-white rounded-lg shadow-lg">
-      <template #title>
+      <template #title class="mb-3">
         <h2 class="text-xl font-bold text-gray-800">Todo App</h2>
       </template>
 
       <template #content>
         <!-- Input box -->
-      <div class="flex gap-2 mb-4">
+        <div class="flex gap-2 pb-3">
           <InputText
             v-model="newTodo"
             placeholder="Add your new todo"
@@ -49,11 +49,11 @@ const clearAll = () => {
         </div>
 
         <!-- Todo list -->
-        <div v-if="todos.length" class="flex flex-col gap-4 mb-2 m-3">
+        <div v-if="todos.length" class="flex flex-col gap-3 mb-6">
           <div
             v-for="(todo, index) in todos"
             :key="index"
-            class="flex items-center justify-between bg-gray-200 p-1 rounded-lg"
+            class="flex items-center justify-between bg-gray-200 px-3 py-2 rounded-lg"
           >
             <span class="text-black truncate">{{ todo }}</span>
             <Button
@@ -67,7 +67,7 @@ const clearAll = () => {
         </div>
 
         <!-- Footer -->
-        <div v-if="todos.length" class="flex justify-between mt-8 items-center">
+        <div v-if="todos.length" class="flex justify-between items-center pt-4 ">
           <p class="text-gray-600 font-medium">
             You have {{ todos.length }} pending tasks
           </p>
@@ -86,13 +86,13 @@ const clearAll = () => {
 <style scoped>
 /* Nút delete khi hover */
 .delete-btn:hover {
-  background-color: #ef4444 !important; /* đỏ tươi */
+  background-color: #ef4444 !important;
   color: white !important;
 }
 
 /* Nút clear all khi hover */
 .clear-btn:hover {
-  background-color: #f97316 !important; /* cam đậm */
+  background-color: #f97316 !important;
   color: white !important;
 }
 </style>

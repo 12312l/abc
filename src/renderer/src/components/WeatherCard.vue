@@ -1,3 +1,13 @@
+<script setup>
+defineProps({
+  weather: {
+    type: Object,
+    required: true
+  }
+})
+</script>
+
+
 <template>
   <div
     class="relative bg-gradient-to-br from-blue-500 via-blue-400 to-blue-300 text-white rounded-2xl shadow-xl p-6 overflow-hidden transform hover:scale-[1.02] transition-all duration-300"
@@ -40,12 +50,3 @@
     </div>
   </div>
 </template>
-
-<script setup>
-defineProps({
-  weather: {
-    type: Object,
-    required: true
-  }
-})
-</script>

@@ -64,6 +64,7 @@ const getWeather = async () => {
     const res = await axios.get(
       `${BASE_URL}?q=${encodeURIComponent(city.value)}&appid=${API_KEY}&units=metric`
     )
+    
     weather.value = res.data
   } catch (err) {
     weather.value = null
