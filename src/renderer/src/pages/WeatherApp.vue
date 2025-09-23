@@ -1,14 +1,14 @@
 <template>
   <div class="min-h-screen bg-gradient-to-b from-blue-100 to-blue-50 flex flex-col items-center p-6">
-    <h1 class="text-3xl font-bold mb-6 text-blue-800">Weather App</h1>
+    <h1 class="text-3xl font-bold mb-6 text-blue-800 p-4">Weather App</h1>
 
     <!-- Search Box -->
-    <div class="flex mb-6 w-full max-w-md">
+    <div class="flex mb-10 w-full max-w-md p-4">
       <input
         v-model="city"
         @keyup.enter="getWeather"
         placeholder="Enter city name"
-        class="flex-1 p-3 rounded-l-lg border border-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-400"
+        class="flex-1 p-3 rounded-l-lg border border-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-700"
       />
       <button
         @click="getWeather"
@@ -40,9 +40,10 @@ import axios from 'axios'
 import WeatherCard from '../components/WeatherCard.vue'
 import Loader from '../components/Loader.vue'
 
-// Hardcode API key và base URL
-const API_KEY = 'b02b106284837fcbda54df2b397c0285'
-const BASE_URL = 'https://api.openweathermap.org/data/2.5/weather'
+// 🔑 Lấy API key từ biến môi trường
+const API_KEY = import.meta.env.VITE_OPENWEATHER_API_KEY
+// 🚀 Dùng proxy /api (đã cấu hình trong electron-vite.config.js)
+const BASE_URL = '/api/weather'
 
 const city = ref('')
 const weather = ref(null)
@@ -60,7 +61,10 @@ const getWeather = async () => {
   loading.value = true
   error.value = ''
   try {
-    const res = await axios.get(`${BASE_URL}?q=${city.value}&appid=${API_KEY}&units=metric`)
+    const res = await axios.get(
+      `${BASE_URL}?q=${encodeURIComponent(city.value)}&appid=${API_KEY}&units=metric`
+    )
+    
     weather.value = res.data
   } catch (err) {
     weather.value = null
@@ -76,7 +80,9 @@ const getWeatherByCoords = async (lat, lon) => {
   loading.value = true
   error.value = ''
   try {
-    const res = await axios.get(`${BASE_URL}?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`)
+    const res = await axios.get(
+      `${BASE_URL}?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`
+    )
     weather.value = res.data
     city.value = res.data.name
   } catch (err) {
