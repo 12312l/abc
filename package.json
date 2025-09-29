@@ -20,6 +20,7 @@
   "dependencies": {
     "@electron-toolkit/preload": "^3.0.2",
     "@electron-toolkit/utils": "^4.0.0",
+    "@kalimahapps/vue-icons": "^1.9.2",
     "@primeuix/themes": "^1.2.3",
     "@primevue/themes": "^4.3.9",
     "@tailwindcss/vite": "^4.1.13",

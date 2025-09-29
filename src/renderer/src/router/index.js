@@ -1,6 +1,6 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import TodoApp from '../pages/todoAppTailwindcss.vue'
-import WeatherApp from '../pages/WeatherApp.vue'
+import WeatherApp from '../pages/WeatherAppAdvance.vue'
 
 const routes = [
   { path: '/', redirect: '/todo' },

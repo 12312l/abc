@@ -24,7 +24,7 @@
     </nav>
 
     <!-- Nội dung chính -->
-    <main class="flex-1 p-8 overflow-auto">
+    <main class="flex-1 overflow-auto">
       <RouterView />
     </main>
   </div>
